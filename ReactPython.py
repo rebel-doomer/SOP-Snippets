@@ -243,3 +243,58 @@ app()        # screen: []
 click(7)     # screen: [7]
 click(3)     # screen: [7, 3]
 click(7)     # screen: [3]
+# ====================================================== #
+# ====================================================== #
+# ---------- Part 1: the toggle (new list every time) ----------
+selected_ids = [3, 7, 9]
+
+def toggle_item(target_id, current_ids):
+    if target_id in current_ids:
+        return [i for i in current_ids if i != target_id]   # remove
+    return [*current_ids, target_id]                         # add
+
+result = toggle_item(7, selected_ids)
+"""
+selected_ids = [3, 7, 9]    
+    if 7 in current_ids:
+        return [i for i in current_ids if i != 7]   # remove
+    return [*current_ids, 7]  
+    
+x = [3, 7, 9]    
+    if 7 in y:
+        return [i for i in y if i != 7]   # remove
+    return [*y, 7] 
+"""
+print(result)        # [3, 9]
+print(selected_ids)  # [3, 7, 9]  <- the old list is untouched
+
+
+# ---------- Part 2: how setSelectedIds(function (prevIds) {...}) works ----------
+state = {"ids": [3, 7, 9]}      # pretend this is React's stored state
+
+def set_selected_ids(updater):
+    # React hands your function the latest list, and saves what you return
+    state["ids"] = updater(state["ids"])
+
+def toggle_item_react_style(target_id):
+    def updater(prev_ids):                  # this is the function you pass in
+        if target_id in prev_ids:
+            return [i for i in prev_ids if i != target_id]
+        return [*prev_ids, target_id]
+    set_selected_ids(updater)
+
+toggle_item_react_style(7)
+print(state["ids"])   # [3, 9]
+toggle_item_react_style(5)
+print(state["ids"])   # [3, 9, 5]
+toggle_item_react_style(3)
+print(state["ids"])   # [9, 5]
+
+
+# ---------- Part 3: the bug in example 1 ----------
+ids = [3, 9]
+print([ids, 5])       # [[3, 9], 5]  <- a list INSIDE a list (missing the spread)
+print([*ids, 5])      # [3, 9, 5]    <- correct
+
+# ====================================================== #
+# ====================================================== #
