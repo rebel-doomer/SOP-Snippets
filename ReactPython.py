@@ -188,3 +188,58 @@ if id in favorite:
     set_favorite(remove_the_id)                     # setFavorite( ...the function above... )
 # ====================================================== #
 # ====================================================== #
+# Here is how a setter like set_favorite could work internally. It's not React's real code, but the idea is the same.
+favorite = [3, 7, 9]
+
+def set_favorite(new_thing):
+    global favorite
+    if callable(new_thing):                  # did you give me a function?
+        favorite = new_thing(favorite)       # yes: call it with the latest list, save the result
+    else:
+        favorite = new_thing                 # no: it's a plain value, just save it
+
+# callable(x) means "is x a function?". It's how the setter handles both ways of calling it:
+set_favorite([1, 2])                              # plain value: saved directly
+set_favorite(lambda prev: [fav for fav in prev if fav != 7])   # function: called with the old list
+"""
+In JSX, setFavorite([1, 2]) and setFavorite(previous => ...) both work for the same reason.
+The fuller version, including the re-render
+This one also shows why state exists at all: React keeps the value in a place outside App, and re-runs App every time you set it.
+"""
+memory = {}                                   # React's private storage, outside App
+
+def use_state(initial_value):
+    if "favorite" not in memory:              # first render only: store the starting value
+        memory["favorite"] = initial_value
+
+    def set_favorite(new_thing):
+        if callable(new_thing):
+            memory["favorite"] = new_thing(memory["favorite"])
+        else:
+            memory["favorite"] = new_thing
+        app()                                 # re-run App so the screen updates
+
+    return memory["favorite"], set_favorite   # the two things you catch with [favorite, setFavorite]
+
+
+def app():                                    # this is your App component
+    favorite, set_favorite = use_state([])    # runs on EVERY render
+    print("screen:", favorite)
+
+    def toggle_favorite(id):
+        if id in favorite:
+            set_favorite(lambda prev: [fav for fav in prev if fav != id])
+        else:
+            set_favorite(lambda prev: [*prev, id])
+
+    memory["toggle"] = toggle_favorite        # the buttons always get the newest version
+
+
+def click(id):                                # pretend a user clicked a car's button
+    memory["toggle"](id)
+
+
+app()        # screen: []
+click(7)     # screen: [7]
+click(3)     # screen: [7, 3]
+click(7)     # screen: [3]
