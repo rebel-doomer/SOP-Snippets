@@ -532,4 +532,46 @@ const Header = () => {
 export default Header;
 // =============================================================== //
 // =============================================================== //
+<div>
+        for each item in array:
+            return a Component(key = item.id, item = item)
+
+</div>
+
+function CarList({ cars }) {
+  return (
+    <div className="car-list">
+      {cars.map((car) => (
+        <CarItem key={car.id} car={car} />
+      ))}
+    </div>
+  );
+}
+
+function CarList({ cars }) {
+  return (
+    <div className="car-list">
+      {cars.map(function (car) {
+        return <CarItem key={car.id} car={car} />;
+      })}
+    </div>
+  );
+}
+
+  // removes the ID if it is already in the list, or adds it if it is not.
+  function toggleFavorite(id) {
+  if (selectedItems.includes(id)) {
+	  const updatedItems = selectedItems.filter(function (currentID) {
+		  return currentID ! == targetId;
+  });
+  setSelectedItems(updatedItems);
+  } else {
+	  const updatedItems = [selectedItems, targedId];
+	  setSelectedItems(updatedItems);
+  }
+ }
+
+function funcName(id)
+// =============================================================== //
+// =============================================================== //
 
