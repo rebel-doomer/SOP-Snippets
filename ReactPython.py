@@ -1,36 +1,5 @@
 # ====================================================== #
 # ====================================================== #
-
-favorite = [3, 7, 9]      # React's remembered value
-id = 7                    # the car that was clicked
-
-def set_favorite(updater):             # a fake React setter
-    global favorite
-    favorite = updater(favorite)       # React calls YOUR function, passing the latest list
-
-def remove_the_id(previous_favorite):
-    return [fav for fav in previous_favorite if fav != id]
-
-set_favorite(remove_the_id)
-print(favorite)    # [3, 9]
-
-# ====================================================== #
-# ====================================================== #
-if id in favorite:
-    set_favorite(lambda previous_favorite: [fav for fav in previous_favorite if fav != id])
-
-# ====================================================== #
-# ====================================================== #
-  if id in favorite:                                  # if (favorite.includes(id)) {
-
-    def remove_the_id(previous_favorite):           # previousFavorite => {
-        return [fav for fav in previous_favorite    #   return previousFavorite.filter(
-                if fav != id]                       #     fav => fav !== id)
-                                                    # }
-
-    set_favorite(remove_the_id)                     # setFavorite( ...the function above... )
-# ====================================================== #
-# ====================================================== #
 mammals = ["cat", "rat", "rabbit"]
 
 def set_mammals(new_group):
@@ -184,7 +153,38 @@ print(state["ids"])   # [9, 5]
 
 # ---------- Part 3: the bug in example 1 ----------
 ids = [3, 9]
+
 print([ids, 5])       # [[3, 9], 5]  <- a list INSIDE a list (missing the spread)
 print([*ids, 5])      # [3, 9, 5]    <- correct
+# ====================================================== #
+# ====================================================== #
+favorite = [3, 7, 9]      # React's remembered value
+id = 7                    # the car that was clicked
+
+def set_favorite(updater):             # a fake React setter
+    global favorite
+    favorite = updater(favorite)       # React calls YOUR function, passing the latest list
+
+def remove_the_id(previous_favorite):
+    return [fav for fav in previous_favorite if fav != id]
+
+set_favorite(remove_the_id)
+print(favorite)    # [3, 9]
+
+# ====================================================== #
+# ====================================================== #
+if id in favorite:
+    set_favorite(lambda previous_favorite: [fav for fav in previous_favorite if fav != id])
+
+# ====================================================== #
+# ====================================================== #
+  if id in favorite:                                  # if (favorite.includes(id)) {
+
+    def remove_the_id(previous_favorite):           # previousFavorite => {
+        return [fav for fav in previous_favorite    #   return previousFavorite.filter(
+                if fav != id]                       #     fav => fav !== id)
+                                                    # }
+
+    set_favorite(remove_the_id)                     # setFavorite( ...the function above... )
 # ====================================================== #
 # ====================================================== #
