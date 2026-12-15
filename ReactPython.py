@@ -301,3 +301,44 @@ print([*ids, 5])      # [3, 9, 5]    <- correct
 class_name = "favorite-btn active" if is_favorite else "favorite-btn"
 # ====================================================== #
 # ====================================================== #
+"""
+function App() {
+  // a state to hold a list of IDs for favorite cars, starts out as an empty list
+  const [favorite, setFavorite] = useState([]);
+
+  // removes the ID if it is already in the list, or adds it if it is not.
+  const toggleFavorite = (id) => {
+    if (favorite.includes(id)) {
+      setFavorite(previousFavorite => {
+        return previousFavorite.filter(fav => fav !== id)
+      })
+    } else {
+      setFavorite(previousFavorite => [...previousFavorite, id])
+    }
+  }
+"""
+# note: pseudocode ahead!
+def app():
+    favorite, setFavorite = useState([])       # catch the two things React hands back
+
+def toggleFavorite(id):
+    if id in favorite:
+        setFavorite(previousFavorite) # previousFavorite is a function passed inside of the paranthesis
+            return previousFavorite.filter(fav !== id)
+else:
+setFavorite(previousFavorite(*previousFavorite, id))
+
+# second attempt, more realistic python syntax, less pseudo-codey
+def App():
+    favorite, setFavorite = useState([])       # catch the two things React hands back
+
+    def toggleFavorite(id):
+        if id in favorite:
+
+            def removeId(previousFavorite):    # a NEW function: previousFavorite is its input slot
+                return [fav for fav in previousFavorite if fav != id]
+
+            setFavorite(removeId)              # pass the function itself, no ()
+
+        else:
+            setFavorite(lambda previousFavorite: [*previousFavorite, id])
